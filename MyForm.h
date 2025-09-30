@@ -229,14 +229,14 @@ namespace Project15 {
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		String^ word = listBox1->SelectedItem != nullptr ? listBox1->SelectedItem->ToString() : "";
 		if (word == "") return;
-		// ÑÐºÑ‰Ð¾ Ñ„Ð°Ð¹Ð» Ñƒ Ñ‚Ñ–Ð¹ Ð¶Ðµ Ð¿Ð°Ð¿Ñ†Ñ–, Ñ‰Ð¾ exe
+		// ÿêùî ôàéë ó ò³é æå ïàïö³, ùî exe
 
 		String^ path = word + ".wav"; 
 
-		
-		String^ path = word + ".wav"; // ÿêùî ôàéë ó ò³é æå ïàïö³, ùî exe
+
 
 		SoundPlayer^ player = gcnew SoundPlayer(path);
+		
 		player->Play();
 
 
