@@ -230,7 +230,7 @@ namespace Project15 {
 		String^ word = listBox1->SelectedItem != nullptr ? listBox1->SelectedItem->ToString() : "";
 		if (word == "") return;
 
-		// Формуємо шлях до файлу відносно папки проекту
+		
 		String^ path = word + ".wav"; // якщо файл у тій же папці, що exe
 
 		SoundPlayer^ player = gcnew SoundPlayer(path);
