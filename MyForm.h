@@ -229,7 +229,7 @@ namespace Project15 {
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		String^ word = listBox1->SelectedItem != nullptr ? listBox1->SelectedItem->ToString() : "";
 		if (word == "") return;
-		// ÿךשמ פאיכ ף ע³י זו ןאןצ³, שמ exe
+		// ‗ךשמ פאיכ ף ע³י זו ןאןצ³, שמ exe
 
 		String^ path = word + ".wav"; 
 
