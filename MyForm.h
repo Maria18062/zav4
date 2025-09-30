@@ -1,5 +1,8 @@
 #pragma once
 
+
+using namespace System::Media;
+
 namespace Project15 {
 
 	using namespace System;
@@ -225,38 +228,16 @@ namespace Project15 {
 	}
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		String^ word = listBox1->SelectedItem != nullptr ? listBox1->SelectedItem->ToString() : "";
-		String^ path = "";
+		if (word == "") return;
 
-		if (word == "Орхідея") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Орхідея";
-		}
-		else if (word == "Жоржина") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Жоржина";
-		}
-		else if (word == "Соняшник") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Соняшник";
-		}
-		else if (word == "Троянда") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Троянда";
-		}
-		else if (word == "Лілія") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Лілія";
-		}
-		else if (word == "Лаванда") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Лаванда";
-		}
-		else if (word == "Бузок") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Бузок";
-		}
-		else if (word == "Ромашка") {
-			path = "D:\\pzLR\\Project15\\x64\\Debug\\Ромашка";
-		}
+		// Формуємо шлях до файлу відносно папки проекту
+		String^ path = word + ".wav"; // якщо файл у тій же папці, що exe
+
+		SoundPlayer^ player = gcnew SoundPlayer(path);
+		player->Play();
 
 
-		try {
-			System::Media::SoundPlayer^ player = gcnew System::Media::SoundPlayer(path);
-			player->Load();   // примусове завантаження
-		}
+		
 	}
 
 	};
